@@ -1,0 +1,125 @@
+---
+title: "What explains U.S. natural gas prices?"
+engine: knitr
+---
+
+```{r}
+#| include: false
+source("analysis.R")
+```
+
+I used `r nrow(gas)` months of EIA data, from January 2010 to August 2026, to see how storage and demand relate to natural gas prices.
+
+## Monthly natural gas prices
+
+The Henry Hub spot price ranged from `r sprintf('%.2f', min(gas$price))` to `r sprintf('%.2f', max(gas$price))` dollars per million British thermal units (MMBtu). It peaked in August 2022 and spiked again in January 2026.
+
+```{r}
+#| fig-alt: "Line chart of monthly Henry Hub prices from January 2010 to August 2026, with a peak of 8.81 dollars per MMBtu in August 2022 and a second labeled spike in January 2026."
+ggplot(gas, aes(date, price)) +
+  geom_line(colour = blue, linewidth = 0.75) +
+  geom_point(data = rbind(peak, jan26), colour = rust, size = 2.8) +
+  geom_label(data = peak, label = "Aug 2022", nudge_y = 0.68,
+             colour = rust, size = 3.5, label.size = 0) +
+  geom_label(data = jan26, label = "Jan 2026", nudge_y = 0.68, hjust = 1,
+             colour = rust, size = 3.5, label.size = 0) +
+  scale_x_date(breaks = seq(as.Date("2010-01-01"), max(gas$date), by = "3 years"),
+               date_labels = "%Y") +
+  scale_y_continuous(breaks = seq(0, 10, 2), limits = c(0, 10)) +
+  labs(x = NULL, y = "Henry Hub price (USD/MMBtu)")
+```
+
+## Consumption by month
+
+Average daily consumption was highest in January (`r sprintf('%.1f', monthly$demand[1])` billion cubic feet per day) and lowest in May (`r sprintf('%.1f', monthly$demand[5])`).
+
+```{r}
+#| fig-alt: "Bar chart of average daily consumption by calendar month. January is highest at about 105 Bcf per day, while May is lowest at about 65."
+#| fig-height: 3.8
+ggplot(monthly, aes(month, demand)) +
+  geom_col(fill = blue, width = 0.72) +
+  month_axis + scale_y_continuous(breaks = seq(0, 120, 20)) +
+  labs(x = NULL, y = "Average consumption (Bcf/day)")
+```
+
+## Storage by month
+
+Average working storage was lowest in March (`r comma_label(round(monthly$storage[3]))` Bcf) and highest in October (`r comma_label(round(monthly$storage[10]))` Bcf).
+
+```{r}
+#| fig-alt: "Line chart of average end-of-month working storage by calendar month, with a March low around 1,765 Bcf and an October high around 3,787 Bcf."
+#| fig-height: 3.8
+ggplot(monthly, aes(month, storage)) +
+  geom_line(colour = teal, linewidth = 1.25) +
+  geom_point(colour = teal, size = 3) +
+  month_axis + scale_y_continuous(limits = c(0, 4200), labels = comma_label) +
+  labs(x = NULL, y = "Average working storage (Bcf)")
+```
+
+## Storage and price
+
+Lower storage tended to coincide with higher prices, but the overall correlation was weak (`r sprintf('%.2f', r_storage)`). Orange points show 2022.
+
+```{r}
+#| fig-alt: "Scatter plot of storage and Henry Hub price. The fitted line slopes down slightly and many 2022 observations are near the top of the plot."
+ggplot(gas, aes(storage, price)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = ink,
+              linewidth = 0.65) +
+  geom_point(colour = blue, alpha = 0.55, size = 2) +
+  geom_point(data = gas2022, colour = rust, size = 2.7) +
+  geom_text(data = peak, label = "Aug 2022", colour = rust, size = 3.5,
+            nudge_x = 130, hjust = 0) +
+  scale_x_continuous(labels = comma_label) +
+  labs(x = "End-of-month working storage (Bcf)", y = "Henry Hub price (USD/MMBtu)")
+```
+
+The models below compare how much of the price variation each set of variables accounts for in this sample (R²). Each calendar month gets its own baseline price.
+
+```{r}
+knitr::kable(
+  data.frame(Model = names(r_squared), `Price variation accounted for` = percent(r_squared),
+             check.names = FALSE),
+  align = c("l", "r")
+)
+```
+
+Storage accounted for most of the improvement over the calendar baseline. Adding consumption after storage improved the fit by only `r sprintf('%.1f', 100 * (r_squared[[4]] - r_squared[[3]]))` percentage points.
+
+## Month-to-month changes
+
+Price and storage changes had a weak correlation (`r sprintf('%.2f', r_change)`). Prices rose in `r sum(withdrawals$price_change > 0)` of the `r nrow(withdrawals)` months when storage fell.
+
+```{r}
+#| fig-alt: "Scatter plot of month-to-month changes in storage and price. Points fall into all four quadrants, with both price increases and decreases during storage draws."
+ggplot(changes, aes(storage_change, price_change, colour = direction)) +
+  geom_hline(yintercept = 0, colour = "#647680", linewidth = 0.5) +
+  geom_vline(xintercept = 0, colour = "#647680", linewidth = 0.5) +
+  geom_point(alpha = 0.68, size = 2.15) +
+  scale_colour_manual(values = c("Storage fell" = rust, "Storage rose" = teal)) +
+  scale_y_continuous(labels = function(x) paste0(x, "%")) +
+  labs(x = "Change in working storage (Bcf)", y = "Change in Henry Hub price", colour = NULL)
+```
+
+## Prices by season
+
+Winter had the highest median price, but the seasonal ranges overlapped and the highest single month was in summer.
+
+```{r}
+#| fig-alt: "Box plots of Henry Hub prices by season. Winter has the highest median, the middle ranges overlap, and summer has the highest observation."
+ggplot(gas, aes(season, price)) +
+  geom_boxplot(fill = "#e3eff2", colour = blue, width = 0.53,
+               outlier.colour = rust, outlier.size = 2.4, linewidth = 0.75) +
+  labs(x = NULL, y = "Henry Hub price (USD/MMBtu)")
+```
+
+## Conclusion
+
+Calendar month, storage, and consumption together accounted for `r percent(r_squared[[4]])` of monthly price variation. In August 2022, the full model fitted `r sprintf('%.2f', peak$fitted_price)` USD/MMBtu, compared with the actual `r sprintf('%.2f', peak$price)`. Prices also fell from January to February 2026 while storage continued to decline. These are associations within the sample.
+
+## Data and methods
+
+The CSV has `r nrow(gas)` rows and `r ncol(read.csv('natural_gas_eia_monthly.csv', nrows = 1))` columns. Consumption is the monthly total divided by the number of days in the month. Storage is measured at month-end. The first observation has no prior month for calculating changes.
+
+EIA sources: [Spot price](https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm), [working storage](https://www.eia.gov/dnav/ng/hist/n5020us2m.htm), and [total consumption](https://www.eia.gov/dnav/ng/hist/n9140us2m.htm).
+
+[Data (CSV)](natural_gas_eia_monthly.csv) · [Analysis setup (R)](analysis.R)
