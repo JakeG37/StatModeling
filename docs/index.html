@@ -167,18 +167,18 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="temperature-and-gas-use-by-month" class="level2">
-<h2 class="anchored" data-anchor-id="temperature-and-gas-use-by-month">Temperature and gas use by month</h2>
-<p><strong>Gas use is highest in the coldest months and rises again in midsummer.</strong> Each dot shows the average temperature and gas use for one calendar month across the study period. Follow the labels from January to May to see demand drop as temperatures rise. Then compare May with July and August, when gas use picks up again. Heating drives winter demand, and air conditioning can increase gas use at power plants in summer. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
+<section id="temperature-and-gas-use" class="level2">
+<h2 class="anchored" data-anchor-id="temperature-and-gas-use">Temperature and gas use</h2>
+<p><strong>Gas use is generally higher at lower temperatures.</strong> Each dot is one monthly observation, showing the temperature that month and how much gas the U.S. used per day on average. The trend line slopes downward and then turns slightly upward at higher temperatures. Heating and air conditioning both affect gas demand. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Scatter plot with one dot per calendar month. January and February are at the cold, high-use end. May has the lowest use, and gas use rises again in July and August." width="1200"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Scatter plot of 200 monthly observations. Gas use generally falls as temperature rises, then the fitted line turns slightly upward at higher temperatures." width="1200"></p>
 </div>
 </div>
 </section>
 <section id="how-much-does-temperature-add-to-the-price-model" class="level2">
 <h2 class="anchored" data-anchor-id="how-much-does-temperature-add-to-the-price-model">How much does temperature add to the price model?</h2>
-<p>The chart shows the usual seasonal pattern in gas use. To see whether unusual weather helps explain prices, I compared each month’s temperature with the average for that same calendar month. For example, a January that was 2°F colder than average gets a value of −2°F.</p>
+<p>The chart compares temperature with gas use. To see whether unusual weather helps explain prices, I compared each month’s temperature with the average for that same calendar month. For example, a January that was 2°F colder than average gets a value of −2°F.</p>
 <p>Adding temperature to the calendar, storage, and consumption model, with a separate temperature slope for each season, raised in-sample R² from 33.6% to 35.9%. Weather can already influence the consumption and storage measures in the model, so this comparison measures the extra fit from temperature on top of those inputs.</p>
 </section>
 <section id="three-months-to-compare" class="level2">
