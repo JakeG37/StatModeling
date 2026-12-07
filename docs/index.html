@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Why do natural gas prices spike? I used 200 months of EIA gas data and NOAA temperature data, from January 2010 to August 2026, to compare storage, demand, and weather with Henry Hub prices.</p>
 <section id="monthly-natural-gas-prices" class="level2">
 <h2 class="anchored" data-anchor-id="monthly-natural-gas-prices">Monthly natural gas prices</h2>
-<p>The Henry Hub spot price ranged from 1.49 to 8.81 dollars per million British thermal units (MMBtu). It peaked in August 2022 and spiked again in January 2026.</p>
+<p><strong>Price spikes come in different shapes.</strong> In 2022, Henry Hub prices stayed elevated for several months and peaked at 8.81 dollars per million British thermal units (MMBtu) in August. January 2026 was a sharper jump. The price went from 7.72 to 3.62 the following month. Those two episodes give us different patterns to explain when we look at storage and weather.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid" alt="Line chart of monthly Henry Hub prices from January 2010 to August 2026, with a peak of 8.81 dollars per MMBtu in August 2022 and a second labeled spike in January 2026." width="1200"></p>
@@ -92,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="consumption-by-month" class="level2">
 <h2 class="anchored" data-anchor-id="consumption-by-month">Consumption by month</h2>
-<p>Average daily consumption was highest in January (105.2 billion cubic feet per day) and lowest in May (65.2).</p>
+<p><strong>January uses about 60% more gas per day than May.</strong> Average daily use falls from 105.2 billion cubic feet per day (Bcf/day) in January to 65.2 in May, then climbs again in July and August. Using a daily average makes February comparable to longer months.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" alt="Bar chart of average daily consumption by calendar month. January is highest at about 105 Bcf per day, while May is lowest at about 65." width="1200"></p>
@@ -101,7 +101,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="storage-by-month" class="level2">
 <h2 class="anchored" data-anchor-id="storage-by-month">Storage by month</h2>
-<p>Average working storage was lowest in March (1,765 Bcf) and highest in October (3,787 Bcf).</p>
+<p><strong>Storage roughly doubles between March and October.</strong> Working gas in storage averages 1,765 billion cubic feet (Bcf) at the end of March, after the winter demand peak. It builds through spring and summer to 3,787 Bcf in October. This cycle is why it helps to compare a storage reading with what’s usual for that time of year.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" alt="Line chart of average end-of-month working storage by calendar month, with a March low around 1,765 Bcf and an October high around 3,787 Bcf." width="1200"></p>
@@ -110,7 +110,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="storage-and-price" class="level2">
 <h2 class="anchored" data-anchor-id="storage-and-price">Storage and price</h2>
-<p>Lower storage tended to coincide with higher prices, but the overall correlation was weak (-0.20). Orange points show 2022.</p>
+<p><strong>Months with similar storage levels can have very different prices.</strong> The line slopes down slightly, with an overall correlation of -0.20. Several orange points from 2022 sit well above other months with similar storage. The model below checks how much the relationship changes when we account for the normal seasonal cycle.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" alt="Scatter plot of storage and Henry Hub price. The fitted line slopes down slightly and many 2022 observations are near the top of the plot." width="1200"></p>
@@ -167,25 +167,18 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="does-unusual-weather-change-how-much-gas-we-use" class="level2">
-<h2 class="anchored" data-anchor-id="does-unusual-weather-change-how-much-gas-we-use">Does unusual weather change how much gas we use?</h2>
-<p>Cold weather raises heating demand. In summer, heat can increase gas use at power plants that supply electricity for air conditioning. That suggests comparing colder and warmer months separately. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
-<p>I matched the gas data to NOAA’s monthly average temperature for the contiguous U.S. For each observation, I subtracted its calendar-month average over the study period. For example, a January temperature of −2°F on the chart means two degrees below the average January in this dataset. I used the same calculation for gas consumption and prices.</p>
+<section id="temperature-and-gas-use-by-month" class="level2">
+<h2 class="anchored" data-anchor-id="temperature-and-gas-use-by-month">Temperature and gas use by month</h2>
+<p><strong>Gas use is highest in the coldest months and rises again in midsummer.</strong> Each dot shows the average temperature and gas use for one calendar month across the study period. Follow the labels from January to May to see demand drop as temperatures rise. Then compare May with July and August, when gas use picks up again. Heating drives winter demand, and air conditioning can increase gas use at power plants in summer. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Two scatter plots compare temperature and gas consumption relative to their calendar-month averages. The winter line slopes downward and the summer line slopes upward." width="1200"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Scatter plot with one dot per calendar month. January and February are at the cold, high-use end. May has the lowest use, and gas use rises again in July and August." width="1200"></p>
 </div>
 </div>
-<p>Within winter, the relationship between temperature and total gas use was weak (r = -0.09, 50 months). In summer, warmer-than-usual months tended to use more gas (r = 0.41, 51 months). The winter result measures variations among winter months after removing the usual seasonal cycle. Total gas use also includes customers such as industrial plants, and it changed over the study period.</p>
 </section>
-<section id="do-those-weather-patterns-show-up-in-prices" class="level2">
-<h2 class="anchored" data-anchor-id="do-those-weather-patterns-show-up-in-prices">Do those weather patterns show up in prices?</h2>
-<div class="cell">
-<div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" alt="Winter and summer scatter plots of temperature differences versus Henry Hub price differences. The winter trend line slopes downward and the summer line is nearly flat." width="1200"></p>
-</div>
-</div>
-<p>Colder-than-usual winter months tended to have higher prices (r = -0.54). Summer temperature and price had a correlation near zero (r = 0.07). Cold can also disrupt gas production, which is one possible reason why prices might move even when the change in total use is small. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and gas supply</a></p>
+<section id="how-much-does-temperature-add-to-the-price-model" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-does-temperature-add-to-the-price-model">How much does temperature add to the price model?</h2>
+<p>The chart shows the usual seasonal pattern in gas use. To see whether unusual weather helps explain prices, I compared each month’s temperature with the average for that same calendar month. For example, a January that was 2°F colder than average gets a value of −2°F.</p>
 <p>Adding temperature to the calendar, storage, and consumption model, with a separate temperature slope for each season, raised in-sample R² from 33.6% to 35.9%. Weather can already influence the consumption and storage measures in the model, so this comparison measures the extra fit from temperature on top of those inputs.</p>
 </section>
 <section id="three-months-to-compare" class="level2">
@@ -234,7 +227,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Storage improved the price model more than temperature did. Unusual weather showed up most clearly in winter prices and summer gas use. Even so, the calendar, storage, and consumption model fitted 4.29 USD/MMBtu for August 2022, when the actual price was 8.81. These comparisons describe associations within the sample.</p>
+<p>Storage improved the price model more than temperature did. Gas use peaked in cold months and picked up again in midsummer. Temperature added a small amount of explanatory power to the price model after accounting for storage and gas use. Even so, the calendar, storage, and consumption model fitted 4.29 USD/MMBtu for August 2022, when the actual price was 8.81. These comparisons describe associations within the sample.</p>
 </section>
 <section id="data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methods">Data and methods</h2>
