@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>U.S. Natural Gas Prices - What explains U.S. natural gas prices?</title>
+<title>U.S. Natural Gas Prices - Why did natural gas prices spike?</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -65,7 +65,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">What explains U.S. natural gas prices?</h1>
+<h1 class="title">Why did natural gas prices spike?</h1>
 </div>
 
 
@@ -80,60 +80,120 @@ ul.task-list li input[type="checkbox"] {
 
 </header>
 
-<p>Why do natural gas prices spike? I used 200 months of EIA gas data and NOAA temperature data, from January 2010 to August 2026, to compare storage, demand, and weather with Henry Hub prices.</p>
 <section id="monthly-natural-gas-prices" class="level2">
-<h2 class="anchored" data-anchor-id="monthly-natural-gas-prices">Monthly natural gas prices</h2>
-<p><strong>Price spikes come in different shapes.</strong> In 2022, Henry Hub prices stayed elevated for several months and peaked at 8.81 dollars per million British thermal units (MMBtu) in August. January 2026 was a sharper jump. The price went from 7.72 to 3.62 the following month. Those two episodes give us different patterns to explain when we look at storage and weather.</p>
+<h2 class="anchored" data-anchor-id="monthly-natural-gas-prices">Two spikes, two very different months</h2>
+<p>The highest Henry Hub price in the dataset came in <strong>August 2022</strong>, at <strong>$8.81 per million BTU (MMBtu)</strong>, after several months of elevated prices. In <strong>January 2026</strong>, the price jumped to <strong>$7.72</strong> and fell to <strong>$3.62</strong> the next month. One spike came in summer and the other in winter. What can weather, gas use, and storage tell us about both?</p>
+<p>I looked at 200 months of EIA natural gas data and NOAA temperatures from January 2010 through August 2026. Henry Hub is the U.S. benchmark price used throughout the project.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid" alt="Line chart of monthly Henry Hub prices from January 2010 to August 2026, with a peak of 8.81 dollars per MMBtu in August 2022 and a second labeled spike in January 2026." width="1200"></p>
 </div>
 </div>
 </section>
-<section id="consumption-by-month" class="level2">
-<h2 class="anchored" data-anchor-id="consumption-by-month">Consumption by month</h2>
-<p><strong>January uses about 60% more gas per day than May.</strong> Average daily use falls from 105.2 billion cubic feet per day (Bcf/day) in January to 65.2 in May, then climbs again in July and August. Using a daily average makes February comparable to longer months.</p>
+<section id="weather-shapes-how-much-gas-we-use" class="level2">
+<h2 class="anchored" data-anchor-id="weather-shapes-how-much-gas-we-use">Weather shapes how much gas we use</h2>
+<section id="consumption-by-month" class="level3">
+<h3 class="anchored" data-anchor-id="consumption-by-month">Gas use peaks in January</h3>
+<p>January uses about <strong>60% more gas per day than May</strong>. Average daily use drops from 105.2 billion cubic feet (Bcf) in January to 65.2 in May, then rises again in July and August. Daily averages put February on the same footing as longer months.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" alt="Bar chart of average daily consumption by calendar month. January is highest at about 105 Bcf per day, while May is lowest at about 65." width="1200"></p>
 </div>
 </div>
 </section>
-<section id="storage-by-month" class="level2">
-<h2 class="anchored" data-anchor-id="storage-by-month">Storage by month</h2>
-<p><strong>Storage roughly doubles between March and October.</strong> Working gas in storage averages 1,765 billion cubic feet (Bcf) at the end of March, after the winter demand peak. It builds through spring and summer to 3,787 Bcf in October. This cycle is why it helps to compare a storage reading with what’s usual for that time of year.</p>
+<section id="temperature-and-gas-use" class="level3">
+<h3 class="anchored" data-anchor-id="temperature-and-gas-use">Temperature and gas use</h3>
+<p>Put all 200 observations on one chart and the pattern becomes clearer. Gas use is generally high at colder temperatures, falls as temperatures rise, and picks up again at the warmest end. Cold weather increases heating demand. Hot weather can raise demand from gas-fired power plants as people use more air conditioning. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Scatter plot of 200 monthly observations. Gas use generally falls as temperature rises, then the fitted line turns slightly upward at higher temperatures." width="1200"></p>
+</div>
+</div>
+</section>
+</section>
+<section id="gas-prices-follow-a-less-predictable-pattern" class="level2">
+<h2 class="anchored" data-anchor-id="gas-prices-follow-a-less-predictable-pattern">Gas prices follow a less predictable pattern</h2>
+<section id="prices-by-season" class="level3">
+<h3 class="anchored" data-anchor-id="prices-by-season">Prices by season</h3>
+<p>Winter had the highest median price, but the boxes overlap across seasons. Each box spans the middle half of the monthly prices for that season. The highest point sits above the <strong>summer</strong> box. That’s the August 2022 spike from the opening chart.</p>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" alt="Box plots of Henry Hub prices by season. Winter has the highest median, the middle ranges overlap, and summer has the highest observation." width="1200"></p>
+</div>
+</div>
+</section>
+<section id="how-much-does-temperature-add-to-the-price-model" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-does-temperature-add-to-the-price-model">Temperature and price</h3>
+<p>Look at the spread of prices at similar temperatures. The temperature-only fitted line is nearly flat, especially compared with the curve in the gas-use chart. <strong>Temperature alone accounted for 0.4% of monthly price variation.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/temperature-price-1.png" class="img-fluid" alt="Scatter plot of Henry Hub price versus average temperature for 200 months. Prices vary widely at similar temperatures and the fitted line is nearly flat." width="1200"></p>
+</div>
+</div>
+</section>
+</section>
+<section id="storage-helps-explain-price-levels" class="level2">
+<h2 class="anchored" data-anchor-id="storage-helps-explain-price-levels">Storage helps explain price levels</h2>
+<section id="storage-by-month" class="level3">
+<h3 class="anchored" data-anchor-id="storage-by-month">Storage has its own seasonal cycle</h3>
+<p>Storage is lowest after the winter demand peak. It roughly doubles from 1,765 Bcf at the end of March to 3,787 Bcf in October. A stock of 2,500 Bcf would be above average in March and well below average in October. The time of year gives the inventory number context.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" alt="Line chart of average end-of-month working storage by calendar month, with a March low around 1,765 Bcf and an October high around 3,787 Bcf." width="1200"></p>
 </div>
 </div>
 </section>
-<section id="storage-and-price" class="level2">
-<h2 class="anchored" data-anchor-id="storage-and-price">Storage and price</h2>
-<p><strong>Months with similar storage levels can have very different prices.</strong> The line slopes down slightly, with an overall correlation of -0.20. Several orange points from 2022 sit well above other months with similar storage. The model below checks how much the relationship changes when we account for the normal seasonal cycle.</p>
+<section id="storage-and-price" class="level3">
+<h3 class="anchored" data-anchor-id="storage-and-price">Storage and price</h3>
+<p>The line slopes down slightly, with a correlation of -0.20. Look at August 2022 and the other orange dots. Several 2022 prices sit well above prices from months with similar storage. That spread is why I compare models that account for the normal storage cycle.</p>
 <div class="cell">
 <div class="cell-output-display">
 <p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" alt="Scatter plot of storage and Henry Hub price. The fitted line slopes down slightly and many 2022 observations are near the top of the plot." width="1200"></p>
 </div>
 </div>
-<p>The models below compare how much of the price variation each set of variables accounts for in this sample (R²). Each calendar month gets its own baseline price.</p>
+</section>
+<section id="month-to-month-changes" class="level3">
+<h3 class="anchored" data-anchor-id="month-to-month-changes">Month-to-month changes</h3>
+<p>On the left side of this chart, storage fell. Dots above zero show prices rising and dots below zero show prices falling. Prices rose in only <strong>31 of 77 months</strong> when storage fell. The stock of gas on hand and the direction of its monthly change answer different questions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid" alt="Scatter plot of month-to-month changes in storage and price. Points fall into all four quadrants, with both price increases and decreases during storage draws." width="1200"></p>
+</div>
+</div>
+</section>
+</section>
+<section id="what-explains-the-most-price-variation" class="level2">
+<h2 class="anchored" data-anchor-id="what-explains-the-most-price-variation">What explains the most price variation?</h2>
+<p>Each row uses the same 200 months. R² measures how much price variation the model accounts for in this sample. A calendar-month term gives each month its own baseline, so all Januaries share one baseline and all Februaries share another.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
+<colgroup>
+<col style="width: 64%">
+<col style="width: 35%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">Price variation accounted for</th>
+<th style="text-align: right;">Price variation accounted for (R²)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">Temperature</td>
+<td style="text-align: right;">0.4%</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Calendar month</td>
 <td style="text-align: right;">1.7%</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Calendar month + consumption</td>
 <td style="text-align: right;">1.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Temperature + storage + consumption</td>
+<td style="text-align: right;">4.2%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Calendar month + storage</td>
@@ -143,54 +203,20 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Calendar month + storage + consumption</td>
 <td style="text-align: right;">33.6%</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Calendar month + storage + consumption + temperature departures</td>
+<td style="text-align: right;">35.9%</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Storage accounted for most of the improvement over the calendar baseline. Adding consumption after storage improved the fit by only 0.3 percentage points.</p>
-</section>
-<section id="month-to-month-changes" class="level2">
-<h2 class="anchored" data-anchor-id="month-to-month-changes">Month-to-month changes</h2>
-<p>Price and storage changes had a weak correlation (-0.12). Prices rose in 31 of the 77 months when storage fell.</p>
-<div class="cell">
-<div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid" alt="Scatter plot of month-to-month changes in storage and price. Points fall into all four quadrants, with both price increases and decreases during storage draws." width="1200"></p>
-</div>
-</div>
-</section>
-<section id="prices-by-season" class="level2">
-<h2 class="anchored" data-anchor-id="prices-by-season">Prices by season</h2>
-<p>Winter had the highest median price, but the seasonal ranges overlapped and the highest single month was in summer.</p>
-<div class="cell">
-<div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" alt="Box plots of Henry Hub prices by season. Winter has the highest median, the middle ranges overlap, and summer has the highest observation." width="1200"></p>
-</div>
-</div>
-</section>
-<section id="temperature-and-gas-use" class="level2">
-<h2 class="anchored" data-anchor-id="temperature-and-gas-use">Temperature and gas use</h2>
-<p><strong>Gas use is generally higher at lower temperatures.</strong> Each dot is one monthly observation, showing the temperature that month and how much gas the U.S. used per day on average. The trend line slopes downward and then turns slightly upward at higher temperatures. Heating and air conditioning both affect gas demand. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
-<div class="cell">
-<div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Scatter plot of 200 monthly observations. Gas use generally falls as temperature rises, then the fitted line turns slightly upward at higher temperatures." width="1200"></p>
-</div>
-</div>
-</section>
-<section id="how-much-does-temperature-add-to-the-price-model" class="level2">
-<h2 class="anchored" data-anchor-id="how-much-does-temperature-add-to-the-price-model">How much does temperature add to the price model?</h2>
-<p><strong>Prices vary widely at similar temperatures.</strong> Each dot is one month. The line is the fit from the temperature-only model.</p>
-<div class="cell">
-<div class="cell-output-display">
-<p><img src="index_files/figure-html/temperature-price-1.png" class="img-fluid" alt="Scatter plot of Henry Hub price versus average temperature for 200 months. Prices vary widely at similar temperatures and the fitted line is nearly flat." width="1200"></p>
-</div>
-</div>
-<p><strong>Temperature alone accounted for 0.4% of monthly price variation.</strong> This model fits a straight line between average monthly temperature and Henry Hub price across all 200 months. For comparison, calendar month alone accounted for 1.7%.</p>
-<p><strong>Temperature, storage, and consumption together accounted for 4.2% of monthly price variation.</strong> This model uses the observed temperature, month-end storage, and average daily gas use for each of the same 200 months. The model with calendar month, storage, and consumption accounted for 33.6%.</p>
-<p>The chart compares temperature with gas use. To see whether unusual weather helps explain prices, I compared each month’s temperature with the average for that same calendar month. For example, a January that was 2°F colder than average gets a value of −2°F.</p>
-<p>Adding temperature to the calendar, storage, and consumption model, with a separate temperature slope for each season, raised in-sample R² from 33.6% to 35.9%. Weather can already influence the consumption and storage measures in the model, so this comparison measures the extra fit from temperature on top of those inputs.</p>
+<p><strong>The biggest improvement came from adding storage to calendar month.</strong> The fit rose from 1.7% to 33.3%. Adding consumption brought it to 33.6%. Using raw temperature in place of calendar month, with storage and consumption included in both models, gave a fit of 4.2%.</p>
+<p>I also tested whether an unusually warm or cold month adds information after accounting for the calendar. For example, a January 2°F below the average January gets a temperature departure of −2°F. Allowing that departure to have a different slope in each season raised the fit to 35.9%.</p>
 </section>
 <section id="three-months-to-compare" class="level2">
-<h2 class="anchored" data-anchor-id="three-months-to-compare">Three months to compare</h2>
+<h2 class="anchored" data-anchor-id="three-months-to-compare">What the two spikes still leave unexplained</h2>
+<p>The table compares each month’s temperature and gas use with what’s typical for that same calendar month in the dataset. July 2026 offers a useful comparison with the two spikes.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-sm table-striped small">
@@ -231,15 +257,16 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </div>
 </div>
-<p>July 2026 was warmer than its study-period average and gas use was high, yet its price was below the average July price in the sample. August 2022 was only modestly warmer than the average August but had the highest price in the entire dataset. January 2026 had another price spike even though the contiguous U.S. monthly average was slightly warmer than the average January in the sample. Regional cold snaps and short-lived supply disruptions can be obscured by a national monthly average. <a href="https://www.eia.gov/todayinenergy/detail.php?id=55119">EIA review of the 2022 price spike</a></p>
-</section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Storage improved the price model more than temperature did. Gas use peaked in cold months and picked up again in midsummer. Temperature added a small amount of explanatory power to the price model after accounting for storage and gas use. Even so, the calendar, storage, and consumption model fitted 4.29 USD/MMBtu for August 2022, when the actual price was 8.81. These comparisons describe associations within the sample.</p>
+<ul>
+<li><strong>August 2022.</strong> Temperature was only modestly above the usual August level. The calendar, storage, and consumption model fitted <strong>$4.29 per MMBtu</strong>, while the observed price was <strong>$8.81</strong>. <a href="https://www.eia.gov/todayinenergy/detail.php?id=55119">EIA review of the 2022 price spike</a></li>
+<li><strong>January 2026.</strong> The national monthly temperature was slightly warmer than the average January. The same model fitted <strong>$3.74 per MMBtu</strong> for January, when the actual price reached <strong>$7.72</strong>. The price then fell sharply in February while storage continued to decline. A national monthly average can obscure short cold snaps and regional disruptions.</li>
+<li><strong>July 2026.</strong> The month was warmer than usual and gas use was high, yet the price was below the average July price in the dataset.</li>
+</ul>
+<p>Weather helps explain when the U.S. uses more gas. Storage helps account for price differences once the time of year is considered. The gaps at the two spikes show how much is left to explain with information such as regional weather, production, and exports.</p>
 </section>
 <section id="data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methods">Data and methods</h2>
-<p>The CSV has 200 rows and 10 columns. Consumption is the monthly total divided by the number of days in the month. Storage is measured at month-end. The first observation has no prior month for calculating changes.</p>
+<p>The CSV has 200 rows and 10 columns. Consumption is the monthly total divided by the number of days in the month. Storage is measured at month-end. The first observation has no prior month for calculating changes. The model fits describe associations within the sample.</p>
 <p>EIA sources: <a href="https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm">Spot price</a>, <a href="https://www.eia.gov/dnav/ng/hist/n5020us2m.htm">working storage</a>, and <a href="https://www.eia.gov/dnav/ng/hist/n9140us2m.htm">total consumption</a>.</p>
 <p>Temperature covers the contiguous U.S. and gas consumption and storage are national totals. The temperature series was downloaded on December 7, 2026 and matched by calendar month. <a href="https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/0/2010-2026.csv">NOAA Climate at a Glance monthly temperature CSV</a></p>
 
