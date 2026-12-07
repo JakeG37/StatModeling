@@ -80,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 
 </header>
 
-<p>I used 200 months of EIA data, from January 2010 to August 2026, to see how storage and demand relate to natural gas prices.</p>
+<p>Why do natural gas prices spike? I used 200 months of EIA gas data and NOAA temperature data, from January 2010 to August 2026, to compare storage, demand, and weather with Henry Hub prices.</p>
 <section id="monthly-natural-gas-prices" class="level2">
 <h2 class="anchored" data-anchor-id="monthly-natural-gas-prices">Monthly natural gas prices</h2>
 <p>The Henry Hub spot price ranged from 1.49 to 8.81 dollars per million British thermal units (MMBtu). It peaked in August 2022 and spiked again in January 2026.</p>
@@ -167,14 +167,80 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
+<section id="does-unusual-weather-change-how-much-gas-we-use" class="level2">
+<h2 class="anchored" data-anchor-id="does-unusual-weather-change-how-much-gas-we-use">Does unusual weather change how much gas we use?</h2>
+<p>Cold weather raises heating demand. In summer, heat can increase gas use at power plants that supply electricity for air conditioning. That suggests comparing colder and warmer months separately. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and natural gas demand</a></p>
+<p>I matched the gas data to NOAA’s monthly average temperature for the contiguous U.S. For each observation, I subtracted its calendar-month average over the study period. For example, a January temperature of −2°F on the chart means two degrees below the average January in this dataset. I used the same calculation for gas consumption and prices.</p>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" alt="Two scatter plots compare temperature and gas consumption relative to their calendar-month averages. The winter line slopes downward and the summer line slopes upward." width="1200"></p>
+</div>
+</div>
+<p>Within winter, the relationship between temperature and total gas use was weak (r = -0.09, 50 months). In summer, warmer-than-usual months tended to use more gas (r = 0.41, 51 months). The winter result measures variations among winter months after removing the usual seasonal cycle. Total gas use also includes customers such as industrial plants, and it changed over the study period.</p>
+</section>
+<section id="do-those-weather-patterns-show-up-in-prices" class="level2">
+<h2 class="anchored" data-anchor-id="do-those-weather-patterns-show-up-in-prices">Do those weather patterns show up in prices?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" alt="Winter and summer scatter plots of temperature differences versus Henry Hub price differences. The winter trend line slopes downward and the summer line is nearly flat." width="1200"></p>
+</div>
+</div>
+<p>Colder-than-usual winter months tended to have higher prices (r = -0.54). Summer temperature and price had a correlation near zero (r = 0.07). Cold can also disrupt gas production, which is one possible reason why prices might move even when the change in total use is small. <a href="https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php">EIA on weather and gas supply</a></p>
+<p>Adding temperature to the calendar, storage, and consumption model, with a separate temperature slope for each season, raised in-sample R² from 33.6% to 35.9%. Weather can already influence the consumption and storage measures in the model, so this comparison measures the extra fit from temperature on top of those inputs.</p>
+</section>
+<section id="three-months-to-compare" class="level2">
+<h2 class="anchored" data-anchor-id="three-months-to-compare">Three months to compare</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 31%">
+<col style="width: 32%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Month</th>
+<th style="text-align: right;">Temperature vs.&nbsp;usual (°F)</th>
+<th style="text-align: right;">Gas use vs.&nbsp;usual (Bcf/day)</th>
+<th style="text-align: right;">Henry Hub (USD/MMBtu)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Aug 2022</td>
+<td style="text-align: right;">+0.8</td>
+<td style="text-align: right;">+8.8</td>
+<td style="text-align: right;">8.81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jan 2026</td>
+<td style="text-align: right;">+0.5</td>
+<td style="text-align: right;">+17.2</td>
+<td style="text-align: right;">7.72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jul 2026</td>
+<td style="text-align: right;">+1.6</td>
+<td style="text-align: right;">+15.6</td>
+<td style="text-align: right;">2.89</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>July 2026 was warmer than its study-period average and gas use was high, yet its price was below the average July price in the sample. August 2022 was only modestly warmer than the average August but had the highest price in the entire dataset. January 2026 had another price spike even though the contiguous U.S. monthly average was slightly warmer than the average January in the sample. Regional cold snaps and short-lived supply disruptions can be obscured by a national monthly average. <a href="https://www.eia.gov/todayinenergy/detail.php?id=55119">EIA review of the 2022 price spike</a></p>
+</section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Calendar month, storage, and consumption together accounted for 33.6% of monthly price variation. In August 2022, the full model fitted 4.29 USD/MMBtu, compared with the actual 8.81. Prices also fell from January to February 2026 while storage continued to decline. These are associations within the sample.</p>
+<p>Storage improved the price model more than temperature did. Unusual weather showed up most clearly in winter prices and summer gas use. Even so, the calendar, storage, and consumption model fitted 4.29 USD/MMBtu for August 2022, when the actual price was 8.81. These comparisons describe associations within the sample.</p>
 </section>
 <section id="data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methods">Data and methods</h2>
 <p>The CSV has 200 rows and 10 columns. Consumption is the monthly total divided by the number of days in the month. Storage is measured at month-end. The first observation has no prior month for calculating changes.</p>
 <p>EIA sources: <a href="https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm">Spot price</a>, <a href="https://www.eia.gov/dnav/ng/hist/n5020us2m.htm">working storage</a>, and <a href="https://www.eia.gov/dnav/ng/hist/n9140us2m.htm">total consumption</a>.</p>
+<p>Temperature covers the contiguous U.S. and gas consumption and storage are national totals. The temperature series was downloaded on December 7, 2026 and matched by calendar month. <a href="https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/0/2010-2026.csv">NOAA Climate at a Glance monthly temperature CSV</a></p>
 
 
 </section>
